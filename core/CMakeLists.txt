@@ -75,6 +75,7 @@ set(TVCORE_LIB_SOURCES
 )
 
 add_library(tvcore_static STATIC ${TVCORE_LIB_SOURCES})
+target_compile_definitions(mbedcrypto PRIVATE MBEDTLS_NO_PLATFORM_ENTROPY)
 
 target_include_directories(tvcore_static
     PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}/include
