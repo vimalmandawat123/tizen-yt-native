@@ -24,7 +24,7 @@ namespace TizenYouTube
             _logCallback = (level, msg) => Log.Info("TizenYouTube", $"[CORE] {msg}");
             CoreBridge.tvcore_init(Application.Current.DirectoryInfo.Data, _logCallback);
 
-            Window window = NUIApplication.GetDefaultWindow();
+            Window window = Window.Instance;
             window.BackgroundColor = YouTubeTVTheme.Background;
             window.KeyEvent += (_, e) =>
             {
