@@ -5,3 +5,6 @@ app/TizenYouTube/obj/
 *.user
 .DS_Store
 oauth_tokens.json
+
+app/TizenYouTube/lib/
+app/TizenYouTube/res/
