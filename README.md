@@ -39,3 +39,7 @@ chmod +x scripts/*.sh toolchain/verify-glibc.sh
 ```bash
 ./scripts/deploy-tv.sh <TV_IP_ADDRESS> [CERT_PROFILE_NAME]
 ```
+### 4. Can Install through Apps2Samsung
+1. On your TV, open **Apps**, press `1 2 3 4 5`, enable **Developer Mode**, enter Host PC IP , and reboot the TV.
+2. Open Apps2Samsung on your computer or phone and pick the TV.
+3. Pick your own .wgt or .tpk, and press Install.
