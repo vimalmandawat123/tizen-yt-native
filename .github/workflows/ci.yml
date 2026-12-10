@@ -22,3 +22,54 @@ jobs:
 
       - name: Run Catch2 unit tests
         run: ctest --test-dir build/host --output-on-failure
+
+  build-tpk:
+    needs: host-tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure scripts and verification tools are executable
+        run: chmod +x scripts/build-core.sh scripts/build-tpk.sh toolchain/verify-glibc.sh
+
+      - name: Build ARM libtvcore.so in Docker and verify glibc <= 2.24
+        run: |
+          set -euo pipefail
+          ./scripts/build-core.sh
+          test -f build/arm/libtvcore.so
+          ./toolchain/verify-glibc.sh build/arm/libtvcore.so
+
+      - name: Upload libtvcore.so artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tvcore-arm-so
+          path: build/arm/libtvcore.so
+          if-no-files-found: error
+
+      - name: Install .NET SDK and Tizen workload
+        run: |
+          set -euo pipefail
+          if ! command -v dotnet >/dev/null 2>&1; then
+            curl -fsSL https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh
+            chmod +x dotnet-install.sh
+            ./dotnet-install.sh --channel 8.0
+            export DOTNET_ROOT="$HOME/.dotnet"
+            export PATH="$DOTNET_ROOT:$PATH"
+            echo "DOTNET_ROOT=$HOME/.dotnet" >> "$GITHUB_ENV"
+            echo "$HOME/.dotnet" >> "$GITHUB_PATH"
+          fi
+          dotnet workload install tizen || dotnet workload install maui
+
+      - name: Build Tizen .tpk package
+        run: |
+          set -euo pipefail
+          ./scripts/build-tpk.sh
+          ls -lh app/TizenYouTube/bin/Release/tizen60/*.tpk
+
+      - name: Upload Tizen .tpk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tizen-youtube-native-tpk
+          path: app/TizenYouTube/bin/Release/tizen60/*.tpk
+          if-no-files-found: error
