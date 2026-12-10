@@ -60,7 +60,7 @@ namespace TizenYouTube.Screens
             switch (key)
             {
                 case "SPC": _query += " "; break;
-                case "DEL": if (_query.Length > 0) _query = _query[..^1]; break;
+                case "DEL": if (_query.Length > 0) _query = _query.Substring(0, _query.Length - 1); break;
                 case "CLR": _query = string.Empty; break;
                 case "GO": await ExecuteSearchAsync(); return;
                 default: _query += key.ToLowerInvariant(); break;
