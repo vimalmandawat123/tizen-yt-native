@@ -199,7 +199,7 @@ HttpResponse HttpClient::request(const std::string& method,
     req << "Host: " << u.host << "\r\n";
     req << "Connection: close\r\n";
     req << "Accept-Encoding: identity\r\n";
-    for (const auto& [k, v] : headers) {
+    for (const auto& kv : headers) { const auto& k = kv.first; const auto& v = kv.second;
         req << k << ": " << v << "\r\n";
     }
     if (!body.empty()) {
