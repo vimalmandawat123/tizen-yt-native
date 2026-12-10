@@ -39,8 +39,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(quickjs_ng)
 
-set(TVCORE_SOURCES
-    src/api/core_api.cpp
+set(TVCORE_LIB_SOURCES
     src/net/http_client.cpp
     src/net/remote_config.cpp
     src/yt/innertube_client.cpp
@@ -57,14 +56,15 @@ set(TVCORE_SOURCES
     src/player/stub_sink.cpp
 )
 
-add_library(tvcore SHARED ${TVCORE_SOURCES})
+add_library(tvcore_static STATIC ${TVCORE_LIB_SOURCES})
+set_target_properties(tvcore_static PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
-target_include_directories(tvcore
+target_include_directories(tvcore_static
     PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}/include
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
-target_link_libraries(tvcore PRIVATE
+target_link_libraries(tvcore_static PUBLIC
     mbedtls
     mbedx509
     mbedcrypto
@@ -73,6 +73,13 @@ target_link_libraries(tvcore PRIVATE
     pthread
     dl
 )
+
+add_library(tvcore SHARED src/api/core_api.cpp)
+target_include_directories(tvcore
+    PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}/include
+    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+target_link_libraries(tvcore PRIVATE tvcore_static)
 
 if(CMAKE_CROSSCOMPILING)
     target_link_options(tvcore PRIVATE -static-libstdc++ -static-libgcc)
@@ -91,6 +98,6 @@ else()
 
     add_executable(tvcore_tests ../tests/core/test_core.cpp)
     target_include_directories(tvcore_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-    target_link_libraries(tvcore_tests PRIVATE tvcore nlohmann_json::nlohmann_json Catch2::Catch2WithMain)
+    target_link_libraries(tvcore_tests PRIVATE tvcore_static Catch2::Catch2WithMain)
     add_test(NAME tvcore_unit_tests COMMAND tvcore_tests)
 endif()
