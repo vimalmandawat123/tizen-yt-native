@@ -59,7 +59,7 @@ jobs:
             echo "DOTNET_ROOT=$HOME/.dotnet" >> "$GITHUB_ENV"
             echo "$HOME/.dotnet" >> "$GITHUB_PATH"
           fi
-          dotnet workload install tizen || dotnet workload install maui
+          curl -sSL https://raw.githubusercontent.com/Samsung/Tizen.NET/main/workload/scripts/workload-install.sh | bash
 
       - name: Build Tizen .tpk package
         run: |
