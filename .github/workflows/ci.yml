@@ -67,11 +67,11 @@ jobs:
         run: |
           set -euo pipefail
           ./scripts/build-tpk.sh
-          ls -lh app/TizenYouTube/bin/Release/tizen60/*.tpk
+          ls -lh app/TizenYouTube/bin/Release/tizen55/*.tpk
 
       - name: Upload Tizen .tpk artifact
         uses: actions/upload-artifact@v4
         with:
           name: tizen-youtube-native-tpk
-          path: app/TizenYouTube/bin/Release/tizen60/*.tpk
+          path: app/TizenYouTube/bin/Release/tizen55/*.tpk
           if-no-files-found: error

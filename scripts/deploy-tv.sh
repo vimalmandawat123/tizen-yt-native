@@ -4,7 +4,7 @@ set -euo pipefail
 TV_IP="${1:?Usage: ./scripts/deploy-tv.sh <TV_IP_ADDRESS> [CERT_PROFILE]}"
 CERT_PROFILE="${2:-SamsungTV}"
 APP_ID="org.tizenyt.native"
-TPK_DIR="app/TizenYouTube/bin/Release/tizen60"
+TPK_DIR="app/TizenYouTube/bin/Release/tizen55"
 
 echo "==> 1. Building C++ core & C# .tpk..."
 ./scripts/build-core.sh

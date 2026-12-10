@@ -12,9 +12,9 @@ cp remote-config.json app/TizenYouTube/res/remote-config.json
 
 dotnet build app/TizenYouTube/TizenYouTube.csproj -c Release
 
-TPK_PATH=$(ls app/TizenYouTube/bin/Release/tizen60/*.tpk | head -n 1)
+TPK_PATH=$(ls app/TizenYouTube/bin/Release/tizen55/*.tpk | head -n 1)
 if [ -z "$TPK_PATH" ] || [ ! -f "$TPK_PATH" ]; then
-  echo "ERROR: No .tpk produced under app/TizenYouTube/bin/Release/tizen60/"
+  echo "ERROR: No .tpk produced under app/TizenYouTube/bin/Release/tizen55/"
   exit 1
 fi
 
