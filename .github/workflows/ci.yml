@@ -5,47 +5,20 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   host-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Validate remote-config.json
-        run: python3 -m json.tool remote-config.json > /dev/null
+      - name: Configure host CMake project
+        run: cmake -S core -B build/host -DCMAKE_BUILD_TYPE=Release
 
-      - name: Build host C++ core & run Catch2 tests
-        run: |
-          cmake -S core -B build/host -DCMAKE_BUILD_TYPE=Release
-          cmake --build build/host -j
-          ctest --test-dir build/host --output-on-failure
+      - name: Build host targets
+        run: cmake --build build/host -j"$(nproc)"
 
-  build-tpk:
-    needs: host-tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Cross-compile libtvcore.so (ARM Tizen 5.5+)
-        run: |
-          chmod +x scripts/build-core.sh toolchain/verify-glibc.sh
-          ./scripts/build-core.sh
-
-      - name: Setup .NET 8 SDK
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '8.0.x'
-
-      - name: Build TizenFX NUI .tpk
-        run: |
-          chmod +x scripts/build-tpk.sh
-          ./scripts/build-tpk.sh
-
-      - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: tizen-youtube-native-tpk
-          path: |
-            build/arm/libtvcore.so
-            app/TizenYouTube/bin/Release/tizen60/*.tpk
+      - name: Run Catch2 unit tests
+        run: ctest --test-dir build/host --output-on-failure

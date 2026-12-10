@@ -14,10 +14,11 @@ endif()
 include(FetchContent)
 
 macro(tvcore_make_available dep)
+    string(TOLOWER "${dep}" dep_lower)
     FetchContent_GetProperties(${dep})
-    if(NOT ${dep}_POPULATED)
+    if(NOT ${dep_lower}_POPULATED)
         FetchContent_Populate(${dep})
-        add_subdirectory(${${dep}_SOURCE_DIR} ${${dep}_BINARY_DIR})
+        add_subdirectory("${${dep_lower}_SOURCE_DIR}" "${${dep_lower}_BINARY_DIR}")
     endif()
 endmacro()
 
