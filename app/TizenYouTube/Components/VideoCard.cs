@@ -19,14 +19,13 @@ namespace TizenYouTube.Components
         public VideoCard()
         {
             Size = new Size(YouTubeTVTheme.CardWidth, YouTubeTVTheme.CardTotalHeight);
-            PivotPoint = PivotPoint.Center;
+            PivotPoint = Tizen.NUI.PivotPoint.Center;
             PositionUsesPivotPoint = false;
 
             _focusFrame = new View
             {
                 Position = new Position(-4, -4),
                 Size = new Size(YouTubeTVTheme.CardWidth + 8, YouTubeTVTheme.CardThumbHeight + 8),
-                CornerRadius = 16.0f,
                 BackgroundColor = YouTubeTVTheme.FocusRing,
                 Opacity = 0.0f
             };
@@ -35,7 +34,6 @@ namespace TizenYouTube.Components
             {
                 Position = new Position(0, 0),
                 Size = new Size(YouTubeTVTheme.CardWidth, YouTubeTVTheme.CardThumbHeight),
-                CornerRadius = 12.0f,
                 BackgroundColor = YouTubeTVTheme.Surface
             };
 
@@ -43,7 +41,6 @@ namespace TizenYouTube.Components
             {
                 Position = new Position(YouTubeTVTheme.CardWidth - 88, YouTubeTVTheme.CardThumbHeight - 38),
                 Size = new Size(76, 28),
-                CornerRadius = 6.0f,
                 BackgroundColor = YouTubeTVTheme.BadgeBg,
                 TextColor = YouTubeTVTheme.TextPrimary,
                 PointSize = 16.0f,

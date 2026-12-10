@@ -45,7 +45,6 @@ namespace TizenYouTube.Screens
             {
                 Position = new Position(0, 140),
                 Size = new Size(210, 52),
-                CornerRadius = 26.0f,
                 BackgroundColor = YouTubeTVTheme.Surface,
                 TextColor = YouTubeTVTheme.TextPrimary,
                 PointSize = 22.0f,
@@ -60,7 +59,6 @@ namespace TizenYouTube.Screens
                 {
                     Position = new Position(260 + (i * 170), 140),
                     Size = new Size(150, 52),
-                    CornerRadius = 26.0f,
                     PointSize = 22.0f,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center,

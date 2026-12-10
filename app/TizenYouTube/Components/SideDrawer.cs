@@ -60,7 +60,6 @@ namespace TizenYouTube.Components
                 {
                     Position = new Position(0, i * 76),
                     Size = new Size(DrawerWidth - 64, 64),
-                    CornerRadius = 12.0f,
                     PointSize = 24.0f,
                     VerticalAlignment = VerticalAlignment.Center,
                     Padding = new Extents(24, 24, 0, 0),
@@ -129,7 +128,7 @@ namespace TizenYouTube.Components
         {
             _slideAnim?.Stop();
             _slideAnim = new Animation(180);
-            _slideAnim.DefaultAlphaFunction = new AlphaFunction(AlphaFunction.BuiltinFunctions.EaseOutCubic);
+            _slideAnim.DefaultAlphaFunction = new AlphaFunction(AlphaFunction.BuiltinFunctions.EaseOutSine);
             _slideAnim.AnimateTo(this, "PositionX", targetX);
             if (hideOnFinish) _slideAnim.Finished += (_, _) => Hide();
             _slideAnim.Play();

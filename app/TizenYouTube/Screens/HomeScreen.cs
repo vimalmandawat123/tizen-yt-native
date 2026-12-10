@@ -108,7 +108,7 @@ namespace TizenYouTube.Screens
             float targetY = 72f - (_focusedShelfIndex * YouTubeTVTheme.ShelfHeight);
             _verticalAnim?.Stop();
             _verticalAnim = new Animation(200);
-            _verticalAnim.DefaultAlphaFunction = new AlphaFunction(AlphaFunction.BuiltinFunctions.EaseOutCubic);
+            _verticalAnim.DefaultAlphaFunction = new AlphaFunction(AlphaFunction.BuiltinFunctions.EaseOutSine);
             _verticalAnim.AnimateTo(_shelfContainer, "PositionY", targetY);
             _verticalAnim.Play();
         }

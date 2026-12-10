@@ -43,7 +43,6 @@ namespace TizenYouTube.Screens
             {
                 Position = new Position(80, 230),
                 Size = new Size(420, 420),
-                CornerRadius = 24.0f,
                 BackgroundColor = Color.White
             };
 
@@ -78,7 +77,6 @@ namespace TizenYouTube.Screens
             {
                 Position = new Position(560, 470),
                 Size = new Size(640, 100),
-                CornerRadius = 16.0f,
                 BackgroundColor = YouTubeTVTheme.Surface,
                 TextColor = Color.White,
                 PointSize = 52.0f,

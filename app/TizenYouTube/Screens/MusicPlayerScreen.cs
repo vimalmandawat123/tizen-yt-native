@@ -37,7 +37,6 @@ namespace TizenYouTube.Screens
             {
                 Position = new Position(80, 180),
                 Size = new Size(480, 480),
-                CornerRadius = 20.0f,
                 BackgroundColor = YouTubeTVTheme.Surface
             };
 

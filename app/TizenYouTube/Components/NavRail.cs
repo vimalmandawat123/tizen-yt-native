@@ -44,7 +44,6 @@ namespace TizenYouTube.Components
                 {
                     Position = new Position(16, 180 + (i * 84)),
                     Size = new Size(YouTubeTVTheme.RailExpandedWidth - 32, 64),
-                    CornerRadius = 32.0f,
                     BackgroundColor = Color.Transparent
                 };
 

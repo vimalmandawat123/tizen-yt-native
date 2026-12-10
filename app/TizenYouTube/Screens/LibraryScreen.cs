@@ -41,7 +41,6 @@ namespace TizenYouTube.Screens
                 {
                     Position = new Position(i * 230, 72),
                     Size = new Size(210, 54),
-                    CornerRadius = 27.0f,
                     PointSize = 22.0f,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center

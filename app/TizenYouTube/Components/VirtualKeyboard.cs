@@ -42,7 +42,6 @@ namespace TizenYouTube.Components
                 {
                     Position = new Position(c * (cellW + gap), r * (cellH + gap)),
                     Size = new Size(cellW, cellH),
-                    CornerRadius = 8.0f,
                     BackgroundColor = YouTubeTVTheme.Surface,
                     TextColor = YouTubeTVTheme.TextPrimary,
                     PointSize = _keys[i].Length > 1 ? 18.0f : 24.0f,

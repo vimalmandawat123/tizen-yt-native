@@ -1,6 +1,7 @@
 using Tizen;
 using Tizen.Applications;
 using Tizen.NUI;
+using Tizen.NUI.BaseComponents;
 using TizenYouTube.Components;
 using TizenYouTube.Native;
 using TizenYouTube.Native.Models;

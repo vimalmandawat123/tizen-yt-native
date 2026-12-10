@@ -113,7 +113,7 @@ namespace TizenYouTube.Components
             {
                 _scrollAnim?.Stop();
                 _scrollAnim = new Animation(180);
-                _scrollAnim.DefaultAlphaFunction = new AlphaFunction(AlphaFunction.BuiltinFunctions.EaseOutCubic);
+                _scrollAnim.DefaultAlphaFunction = new AlphaFunction(AlphaFunction.BuiltinFunctions.EaseOutSine);
                 _scrollAnim.AnimateTo(_track, "PositionX", targetX);
                 _scrollAnim.Play();
             }
