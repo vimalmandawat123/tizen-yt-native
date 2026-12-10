@@ -28,13 +28,15 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(nlohmann_json)
 
-# 3. QuickJS-ng
+# 3. QuickJS-ng (v0.12.1+ fixes GCC 15 -Werror build issues)
 set(QJS_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(QJS_BUILD_CLI OFF CACHE BOOL "" FORCE)
 set(QJS_ENABLE_ASAN OFF CACHE BOOL "" FORCE)
+set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
     quickjs_ng
     GIT_REPOSITORY https://github.com/quickjs-ng/quickjs.git
-    GIT_TAG        v0.7.0
+    GIT_TAG        v0.12.1
     GIT_SHALLOW    TRUE
 )
 FetchContent_MakeAvailable(quickjs_ng)
