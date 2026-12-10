@@ -18,29 +18,29 @@ namespace TizenYouTube.Components
 
         public VideoCard()
         {
-            Size = new Size(YouTubeTVTheme.CardWidth, YouTubeTVTheme.CardTotalHeight);
+            Size = new Size(YouTubeTVTheme.CardWidth, YouTubeTVTheme.CardTotalHeight, 0);
             PivotPoint = Tizen.NUI.PivotPoint.Center;
             PositionUsesPivotPoint = false;
 
             _focusFrame = new View
             {
-                Position = new Position(-4, -4),
-                Size = new Size(YouTubeTVTheme.CardWidth + 8, YouTubeTVTheme.CardThumbHeight + 8),
+                Position = new Position(-4, -4, 0),
+                Size = new Size(YouTubeTVTheme.CardWidth + 8, YouTubeTVTheme.CardThumbHeight + 8, 0),
                 BackgroundColor = YouTubeTVTheme.FocusRing,
                 Opacity = 0.0f
             };
 
             _thumbnail = new ImageView
             {
-                Position = new Position(0, 0),
-                Size = new Size(YouTubeTVTheme.CardWidth, YouTubeTVTheme.CardThumbHeight),
+                Position = new Position(0, 0, 0),
+                Size = new Size(YouTubeTVTheme.CardWidth, YouTubeTVTheme.CardThumbHeight, 0),
                 BackgroundColor = YouTubeTVTheme.Surface
             };
 
             _durationBadge = new TextLabel
             {
-                Position = new Position(YouTubeTVTheme.CardWidth - 88, YouTubeTVTheme.CardThumbHeight - 38),
-                Size = new Size(76, 28),
+                Position = new Position(YouTubeTVTheme.CardWidth - 88, YouTubeTVTheme.CardThumbHeight - 38, 0),
+                Size = new Size(76, 28, 0),
                 BackgroundColor = YouTubeTVTheme.BadgeBg,
                 TextColor = YouTubeTVTheme.TextPrimary,
                 PointSize = 16.0f,
@@ -50,8 +50,8 @@ namespace TizenYouTube.Components
 
             _titleLabel = new TextLabel
             {
-                Position = new Position(2, YouTubeTVTheme.CardThumbHeight + 12),
-                Size = new Size(YouTubeTVTheme.CardWidth - 4, 52),
+                Position = new Position(2, YouTubeTVTheme.CardThumbHeight + 12, 0),
+                Size = new Size(YouTubeTVTheme.CardWidth - 4, 52, 0),
                 PointSize = 21.0f,
                 MultiLine = true,
                 Ellipsis = true,
@@ -60,8 +60,8 @@ namespace TizenYouTube.Components
 
             _channelLabel = new TextLabel
             {
-                Position = new Position(2, YouTubeTVTheme.CardThumbHeight + 68),
-                Size = new Size(YouTubeTVTheme.CardWidth - 4, 28),
+                Position = new Position(2, YouTubeTVTheme.CardThumbHeight + 68, 0),
+                Size = new Size(YouTubeTVTheme.CardWidth - 4, 28, 0),
                 PointSize = 18.0f,
                 Ellipsis = true,
                 TextColor = YouTubeTVTheme.TextSecondary

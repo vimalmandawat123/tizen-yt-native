@@ -31,16 +31,16 @@ namespace TizenYouTube.Screens
         public LibraryScreen(CoreService core)
         {
             _core = core;
-            Position = new Position(YouTubeTVTheme.ContentStartX, 0);
-            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ScreenHeight);
+            Position = new Position(YouTubeTVTheme.ContentStartX, 0, 0);
+            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ScreenHeight, 0);
 
             _chips = new TextLabel[_sections.Length];
             for (int i = 0; i < _sections.Length; i++)
             {
                 _chips[i] = new TextLabel(_sections[i].Label)
                 {
-                    Position = new Position(i * 230, 72),
-                    Size = new Size(210, 54),
+                    Position = new Position(i * 230, 72, 0),
+                    Size = new Size(210, 54, 0),
                     PointSize = 22.0f,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center
@@ -48,7 +48,7 @@ namespace TizenYouTube.Screens
                 Add(_chips[i]);
             }
 
-            _shelfHost = new View { Position = new Position(0, 176), Size = new Size(1720, 820) };
+            _shelfHost = new View { Position = new Position(0, 176, 0), Size = new Size(1720, 820, 0) };
             Add(_shelfHost);
         }
 

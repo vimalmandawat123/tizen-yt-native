@@ -30,21 +30,21 @@ namespace TizenYouTube.Screens
         public ChannelScreen(CoreService core)
         {
             _core = core;
-            Position = new Position(YouTubeTVTheme.ContentStartX, 0);
-            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ScreenHeight);
+            Position = new Position(YouTubeTVTheme.ContentStartX, 0, 0);
+            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ScreenHeight, 0);
 
             _channelTitle = new TextLabel("Channel")
             {
-                Position = new Position(0, 64),
-                Size = new Size(1000, 56),
+                Position = new Position(0, 64, 0),
+                Size = new Size(1000, 56, 0),
                 PointSize = 38.0f,
                 TextColor = YouTubeTVTheme.TextPrimary
             };
 
             _subButton = new TextLabel("Subscribe")
             {
-                Position = new Position(0, 140),
-                Size = new Size(210, 52),
+                Position = new Position(0, 140, 0),
+                Size = new Size(210, 52, 0),
                 BackgroundColor = YouTubeTVTheme.Surface,
                 TextColor = YouTubeTVTheme.TextPrimary,
                 PointSize = 22.0f,
@@ -57,8 +57,8 @@ namespace TizenYouTube.Screens
             {
                 _tabLabels[i] = new TextLabel(_tabs[i])
                 {
-                    Position = new Position(260 + (i * 170), 140),
-                    Size = new Size(150, 52),
+                    Position = new Position(260 + (i * 170), 140, 0),
+                    Size = new Size(150, 52, 0),
                     PointSize = 22.0f,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center,
@@ -67,7 +67,7 @@ namespace TizenYouTube.Screens
                 Add(_tabLabels[i]);
             }
 
-            _contentHost = new View { Position = new Position(0, 240), Size = new Size(1720, 760) };
+            _contentHost = new View { Position = new Position(0, 240, 0), Size = new Size(1720, 760, 0) };
             Add(_channelTitle);
             Add(_subButton);
             Add(_contentHost);

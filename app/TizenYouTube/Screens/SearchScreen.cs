@@ -27,13 +27,13 @@ namespace TizenYouTube.Screens
         public SearchScreen(CoreService core)
         {
             _core = core;
-            Position = new Position(YouTubeTVTheme.ContentStartX, 0);
-            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ScreenHeight);
+            Position = new Position(YouTubeTVTheme.ContentStartX, 0, 0);
+            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ScreenHeight, 0);
 
             _queryLabel = new TextLabel("Search YouTube...")
             {
-                Position = new Position(0, 72),
-                Size = new Size(560, 64),
+                Position = new Position(0, 72, 0),
+                Size = new Size(560, 64, 0),
                 BackgroundColor = YouTubeTVTheme.Surface,
                 TextColor = YouTubeTVTheme.TextSecondary,
                 PointSize = 26.0f,
@@ -41,13 +41,13 @@ namespace TizenYouTube.Screens
                 VerticalAlignment = VerticalAlignment.Center
             };
 
-            _keyboard = new VirtualKeyboard { Position = new Position(0, 168) };
+            _keyboard = new VirtualKeyboard { Position = new Position(0, 168, 0) };
             _keyboard.OnKeyPressed += HandleVirtualKey;
 
             _resultsHost = new View
             {
-                Position = new Position(610, 72),
-                Size = new Size(1140, 920)
+                Position = new Position(610, 72, 0),
+                Size = new Size(1140, 920, 0)
             };
 
             Add(_queryLabel);

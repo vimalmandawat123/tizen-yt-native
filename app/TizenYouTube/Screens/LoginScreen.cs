@@ -27,56 +27,56 @@ namespace TizenYouTube.Screens
 
         public LoginScreen()
         {
-            Position = new Position(YouTubeTVTheme.ContentStartX, 0);
-            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ScreenHeight);
+            Position = new Position(YouTubeTVTheme.ContentStartX, 0, 0);
+            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ScreenHeight, 0);
             BackgroundColor = YouTubeTVTheme.Background;
 
             var header = new TextLabel("Sign in with your Google Account")
             {
-                Position = new Position(80, 110),
-                Size = new Size(1200, 64),
+                Position = new Position(80, 110, 0),
+                Size = new Size(1200, 64, 0),
                 PointSize = 42.0f,
                 TextColor = YouTubeTVTheme.TextPrimary
             };
 
             var qrCard = new View
             {
-                Position = new Position(80, 230),
-                Size = new Size(420, 420),
+                Position = new Position(80, 230, 0),
+                Size = new Size(420, 420, 0),
                 BackgroundColor = Color.White
             };
 
-            _qrImage = new ImageView { Position = new Position(30, 30), Size = new Size(360, 360) };
+            _qrImage = new ImageView { Position = new Position(30, 30, 0), Size = new Size(360, 360, 0) };
             qrCard.Add(_qrImage);
 
             var step1 = new TextLabel("1. Scan the QR code or visit on your phone:")
             {
-                Position = new Position(560, 250),
-                Size = new Size(1000, 44),
+                Position = new Position(560, 250, 0),
+                Size = new Size(1000, 44, 0),
                 PointSize = 26.0f,
                 TextColor = YouTubeTVTheme.TextSecondary
             };
 
             _urlLabel = new TextLabel("google.com/device")
             {
-                Position = new Position(560, 308),
-                Size = new Size(1000, 56),
+                Position = new Position(560, 308, 0),
+                Size = new Size(1000, 56, 0),
                 PointSize = 36.0f,
                 TextColor = YouTubeTVTheme.TextPrimary
             };
 
             var step2 = new TextLabel("2. Enter this code:")
             {
-                Position = new Position(560, 410),
-                Size = new Size(1000, 44),
+                Position = new Position(560, 410, 0),
+                Size = new Size(1000, 44, 0),
                 PointSize = 26.0f,
                 TextColor = YouTubeTVTheme.TextSecondary
             };
 
             _codeLabel = new TextLabel("---- ----")
             {
-                Position = new Position(560, 470),
-                Size = new Size(640, 100),
+                Position = new Position(560, 470, 0),
+                Size = new Size(640, 100, 0),
                 BackgroundColor = YouTubeTVTheme.Surface,
                 TextColor = Color.White,
                 PointSize = 52.0f,
@@ -86,8 +86,8 @@ namespace TizenYouTube.Screens
 
             _statusLabel = new TextLabel("Requesting sign-in code...")
             {
-                Position = new Position(560, 610),
-                Size = new Size(1000, 44),
+                Position = new Position(560, 610, 0),
+                Size = new Size(1000, 44, 0),
                 PointSize = 22.0f,
                 TextColor = YouTubeTVTheme.TextSecondary
             };

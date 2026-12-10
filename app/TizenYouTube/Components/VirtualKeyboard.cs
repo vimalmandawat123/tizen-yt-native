@@ -27,7 +27,7 @@ namespace TizenYouTube.Components
 
         public VirtualKeyboard()
         {
-            Size = new Size(560, 480);
+            Size = new Size(560, 480, 0);
             _cells = new TextLabel[_keys.Length];
 
             const float cellW = 72f;
@@ -40,8 +40,8 @@ namespace TizenYouTube.Components
                 int c = i % Cols;
                 var cell = new TextLabel(_keys[i])
                 {
-                    Position = new Position(c * (cellW + gap), r * (cellH + gap)),
-                    Size = new Size(cellW, cellH),
+                    Position = new Position(c * (cellW + gap), r * (cellH + gap), 0),
+                    Size = new Size(cellW, cellH, 0),
                     BackgroundColor = YouTubeTVTheme.Surface,
                     TextColor = YouTubeTVTheme.TextPrimary,
                     PointSize = _keys[i].Length > 1 ? 18.0f : 24.0f,
