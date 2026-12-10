@@ -9,6 +9,14 @@ set(CMAKE_VISIBILITY_INLINES_HIDDEN ON)
 
 include(FetchContent)
 
+macro(tvcore_make_available dep)
+    FetchContent_GetProperties(${dep})
+    if(NOT ${dep}_POPULATED)
+        FetchContent_Populate(${dep})
+        add_subdirectory(${${dep}_SOURCE_DIR} ${${dep}_BINARY_DIR} EXCLUDE_FROM_ALL)
+    endif()
+endmacro()
+
 # 1. Mbed TLS 3.6.8 LTS
 set(ENABLE_TESTING OFF CACHE BOOL "" FORCE)
 set(ENABLE_PROGRAMS OFF CACHE BOOL "" FORCE)
@@ -18,7 +26,7 @@ FetchContent_Declare(
     GIT_TAG        v3.6.8
     GIT_SHALLOW    TRUE
 )
-FetchContent_MakeAvailable(mbedtls)
+tvcore_make_available(mbedtls)
 
 # 2. nlohmann/json
 FetchContent_Declare(
@@ -27,7 +35,7 @@ FetchContent_Declare(
     GIT_TAG        v3.11.3
     GIT_SHALLOW    TRUE
 )
-FetchContent_MakeAvailable(nlohmann_json)
+tvcore_make_available(nlohmann_json)
 
 # 3. QuickJS-ng (v0.12.1+ fixes GCC 15 -Werror build issues)
 set(QJS_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
@@ -40,7 +48,7 @@ FetchContent_Declare(
     GIT_TAG        v0.12.1
     GIT_SHALLOW    TRUE
 )
-FetchContent_MakeAvailable(quickjs_ng)
+tvcore_make_available(quickjs_ng)
 
 set(TVCORE_LIB_SOURCES
     src/net/http_client.cpp
@@ -96,7 +104,7 @@ else()
         GIT_TAG        v3.5.4
         GIT_SHALLOW    TRUE
     )
-    FetchContent_MakeAvailable(Catch2)
+    tvcore_make_available(Catch2)
 
     add_executable(tvcore_tests ../tests/core/test_core.cpp)
     target_include_directories(tvcore_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
