@@ -53,6 +53,8 @@ FetchContent_Declare(
     GIT_TAG        v0.12.1
     GIT_SHALLOW    TRUE
 )
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -lm")
+set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -lm")
 tvcore_make_available(quickjs_ng)
 
 set(TVCORE_LIB_SOURCES
