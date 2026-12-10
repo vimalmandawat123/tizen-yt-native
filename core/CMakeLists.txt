@@ -3,6 +3,7 @@ project(tvcore VERSION 1.0.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 set(CMAKE_VISIBILITY_INLINES_HIDDEN ON)
 
@@ -59,7 +60,6 @@ set(TVCORE_LIB_SOURCES
 )
 
 add_library(tvcore_static STATIC ${TVCORE_LIB_SOURCES})
-set_target_properties(tvcore_static PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 target_include_directories(tvcore_static
     PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}/include
