@@ -1,0 +1,96 @@
+cmake_minimum_required(VERSION 3.13)
+project(tvcore VERSION 1.0.0 LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_VISIBILITY_PRESET hidden)
+set(CMAKE_VISIBILITY_INLINES_HIDDEN ON)
+
+include(FetchContent)
+
+# 1. Mbed TLS 3.6.8 LTS
+set(ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+set(ENABLE_PROGRAMS OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+    mbedtls
+    GIT_REPOSITORY https://github.com/Mbed-TLS/mbedtls.git
+    GIT_TAG        v3.6.8
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(mbedtls)
+
+# 2. nlohmann/json
+FetchContent_Declare(
+    nlohmann_json
+    GIT_REPOSITORY https://github.com/nlohmann/json.git
+    GIT_TAG        v3.11.3
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(nlohmann_json)
+
+# 3. QuickJS-ng
+set(QJS_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(QJS_ENABLE_ASAN OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+    quickjs_ng
+    GIT_REPOSITORY https://github.com/quickjs-ng/quickjs.git
+    GIT_TAG        v0.7.0
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(quickjs_ng)
+
+set(TVCORE_SOURCES
+    src/api/core_api.cpp
+    src/net/http_client.cpp
+    src/net/remote_config.cpp
+    src/yt/innertube_client.cpp
+    src/yt/oauth_tv.cpp
+    src/yt/js_solver.cpp
+    src/yt/sponsorblock.cpp
+    src/yt/lyrics_client.cpp
+    src/yt/parsers/feed_parser.cpp
+    src/media/mp4_demuxer.cpp
+    src/media/webm_demuxer.cpp
+    src/player/packet_buffer.cpp
+    src/player/playback_engine.cpp
+    src/player/esplayer_sink.cpp
+    src/player/stub_sink.cpp
+)
+
+add_library(tvcore SHARED ${TVCORE_SOURCES})
+
+target_include_directories(tvcore
+    PUBLIC  ${CMAKE_CURRENT_SOURCE_DIR}/include
+    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+target_link_libraries(tvcore PRIVATE
+    mbedtls
+    mbedx509
+    mbedcrypto
+    nlohmann_json::nlohmann_json
+    qjs
+    pthread
+    dl
+)
+
+if(CMAKE_CROSSCOMPILING)
+    target_link_options(tvcore PRIVATE -static-libstdc++ -static-libgcc)
+else()
+    add_executable(cli_runner tools/cli_runner.cpp)
+    target_link_libraries(cli_runner PRIVATE tvcore)
+
+    enable_testing()
+    FetchContent_Declare(
+        Catch2
+        GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+        GIT_TAG        v3.5.4
+        GIT_SHALLOW    TRUE
+    )
+    FetchContent_MakeAvailable(Catch2)
+
+    add_executable(tvcore_tests ../tests/core/test_core.cpp)
+    target_include_directories(tvcore_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
+    target_link_libraries(tvcore_tests PRIVATE tvcore nlohmann_json::nlohmann_json Catch2::Catch2WithMain)
+    add_test(NAME tvcore_unit_tests COMMAND tvcore_tests)
+endif()

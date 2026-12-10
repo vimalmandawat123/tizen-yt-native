@@ -1,0 +1,7 @@
+build/
+app/TizenYouTube/bin/
+app/TizenYouTube/obj/
+*.tpk
+*.user
+.DS_Store
+oauth_tokens.json

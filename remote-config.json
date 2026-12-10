@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "innertube_base_url": "https://www.youtube.com/youtubei/v1",
+  "oauth": {
+    "clientId": "",
+    "clientSecret": ""
+  },
+  "clients": {
+    "primary": {
+      "clientName": "TVHTML5",
+      "clientVersion": "7.20260401.16.00",
+      "userAgent": "Mozilla/5.0 (SMART-TV; LINUX; Tizen 6.0) AppleWebKit/537.36 (KHTML, like Gecko) 76.0.3809.146/6.0 TV Safari/537.36",
+      "hl": "en",
+      "gl": "IN"
+    },
+    "player_fallback": {
+      "clientName": "ANDROID_VR",
+      "clientVersion": "1.61.48",
+      "userAgent": "com.google.android.apps.youtube.vr.oculus/1.61.48 (Linux; U; Android 12L; eureka-user Build/SQ3A.220605.009.A1) gzip",
+      "hl": "en",
+      "gl": "IN"
+    }
+  }
+}
