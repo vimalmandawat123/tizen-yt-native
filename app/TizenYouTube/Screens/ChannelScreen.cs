@@ -93,22 +93,22 @@ namespace TizenYouTube.Screens
         public void OnFocusEntered() { _isFocused = true; UpdateVisuals(); }
         public void OnFocusExited() { _isFocused = false; UpdateVisuals(); }
 
-        public bool HandleKey(FocusDirection dir)
+        public bool HandleKey(TvFocusDirection dir)
         {
             if (_focusOnHeader)
             {
                 switch (dir)
                 {
-                    case FocusDirection.Left:
+                    case TvFocusDirection.Left:
                         if (_activeTab == -1) return false;
                         _activeTab--; UpdateVisuals(); return true;
-                    case FocusDirection.Right:
+                    case TvFocusDirection.Right:
                         if (_activeTab < _tabs.Length - 1) _activeTab++;
                         UpdateVisuals(); return true;
-                    case FocusDirection.Down:
+                    case TvFocusDirection.Down:
                         if (_shelf != null) { _focusOnHeader = false; UpdateVisuals(); }
                         return true;
-                    case FocusDirection.Enter:
+                    case TvFocusDirection.Enter:
                         if (_activeTab == -1)
                         {
                             _subscribed = !_subscribed;
@@ -126,10 +126,10 @@ namespace TizenYouTube.Screens
             if (_shelf == null) return false;
             switch (dir)
             {
-                case FocusDirection.Up: _focusOnHeader = true; UpdateVisuals(); return true;
-                case FocusDirection.Left: return _shelf.MoveLeft();
-                case FocusDirection.Right: return _shelf.MoveRight();
-                case FocusDirection.Enter:
+                case TvFocusDirection.Up: _focusOnHeader = true; UpdateVisuals(); return true;
+                case TvFocusDirection.Left: return _shelf.MoveLeft();
+                case TvFocusDirection.Right: return _shelf.MoveRight();
+                case TvFocusDirection.Enter:
                     if (_shelf.FocusedItem != null) OnVideoSelected?.Invoke(_shelf.FocusedItem);
                     return true;
                 default: return false;

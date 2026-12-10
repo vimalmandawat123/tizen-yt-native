@@ -89,27 +89,27 @@ namespace TizenYouTube.Screens
         public void OnFocusEntered() { _isFocused = true; UpdateSubFocus(); }
         public void OnFocusExited() { _isFocused = false; UpdateSubFocus(); }
 
-        public bool HandleKey(FocusDirection dir)
+        public bool HandleKey(TvFocusDirection dir)
         {
             if (_focusOnResults && _resultsShelf != null)
             {
-                if (dir == FocusDirection.Left && !_resultsShelf.MoveLeft())
+                if (dir == TvFocusDirection.Left && !_resultsShelf.MoveLeft())
                 {
                     _focusOnResults = false; UpdateSubFocus(); return true;
                 }
-                if (dir == FocusDirection.Right) return _resultsShelf.MoveRight();
-                if (dir == FocusDirection.Enter)
+                if (dir == TvFocusDirection.Right) return _resultsShelf.MoveRight();
+                if (dir == TvFocusDirection.Enter)
                 {
                     if (_resultsShelf.FocusedItem != null) OnVideoSelected?.Invoke(_resultsShelf.FocusedItem);
                     return true;
                 }
-                if (dir == FocusDirection.Back) { _focusOnResults = false; UpdateSubFocus(); return true; }
+                if (dir == TvFocusDirection.Back) { _focusOnResults = false; UpdateSubFocus(); return true; }
                 return true;
             }
 
             if (!_keyboard.HandleKey(dir))
             {
-                if (dir == FocusDirection.Right && _resultsShelf != null)
+                if (dir == TvFocusDirection.Right && _resultsShelf != null)
                 {
                     _focusOnResults = true; UpdateSubFocus(); return true;
                 }

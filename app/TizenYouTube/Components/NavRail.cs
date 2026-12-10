@@ -83,19 +83,19 @@ namespace TizenYouTube.Components
         public void OnFocusEntered() { _isFocused = true; AnimateRail(true); UpdateVisuals(); }
         public void OnFocusExited() { _isFocused = false; AnimateRail(false); UpdateVisuals(); }
 
-        public bool HandleKey(FocusDirection dir)
+        public bool HandleKey(TvFocusDirection dir)
         {
             switch (dir)
             {
-                case FocusDirection.Up:
+                case TvFocusDirection.Up:
                     _selectedIndex = Math.Max(0, _selectedIndex - 1);
                     UpdateVisuals();
                     return true;
-                case FocusDirection.Down:
+                case TvFocusDirection.Down:
                     _selectedIndex = Math.Min(_entries.Length - 1, _selectedIndex + 1);
                     UpdateVisuals();
                     return true;
-                case FocusDirection.Enter:
+                case TvFocusDirection.Enter:
                     OnSectionSelected?.Invoke(_entries[_selectedIndex].Label);
                     return true;
                 default:

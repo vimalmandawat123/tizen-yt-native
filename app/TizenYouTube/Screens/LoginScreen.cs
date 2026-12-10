@@ -173,10 +173,10 @@ namespace TizenYouTube.Screens
         public void OnFocusEntered() { }
         public void OnFocusExited() => StopPolling();
 
-        public bool HandleKey(FocusDirection dir)
+        public bool HandleKey(TvFocusDirection dir)
         {
-            if (dir == FocusDirection.Enter) { StartSignInFlowAsync(); return true; }
-            if (dir == FocusDirection.Left || dir == FocusDirection.Back)
+            if (dir == TvFocusDirection.Enter) { StartSignInFlowAsync(); return true; }
+            if (dir == TvFocusDirection.Left || dir == TvFocusDirection.Back)
             {
                 StopPolling();
                 OnSignInCancelled?.Invoke();

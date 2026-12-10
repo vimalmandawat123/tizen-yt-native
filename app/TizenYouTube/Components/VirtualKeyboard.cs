@@ -57,26 +57,26 @@ namespace TizenYouTube.Components
 
         public void SetFocused(bool focused) { _focused = focused; UpdateVisuals(); }
 
-        public bool HandleKey(FocusDirection dir)
+        public bool HandleKey(TvFocusDirection dir)
         {
             int row = _index / Cols;
             int col = _index % Cols;
 
             switch (dir)
             {
-                case FocusDirection.Left:
+                case TvFocusDirection.Left:
                     if (col == 0) return false;
                     _index--; UpdateVisuals(); return true;
-                case FocusDirection.Right:
+                case TvFocusDirection.Right:
                     if (col == Cols - 1 || _index == _keys.Length - 1) return false;
                     _index++; UpdateVisuals(); return true;
-                case FocusDirection.Up:
+                case TvFocusDirection.Up:
                     if (row > 0) _index -= Cols;
                     UpdateVisuals(); return true;
-                case FocusDirection.Down:
+                case TvFocusDirection.Down:
                     if (_index + Cols < _keys.Length) _index += Cols;
                     UpdateVisuals(); return true;
-                case FocusDirection.Enter:
+                case TvFocusDirection.Enter:
                     OnKeyPressed?.Invoke(_keys[_index]);
                     return true;
                 default:

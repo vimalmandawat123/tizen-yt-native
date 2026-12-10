@@ -144,15 +144,15 @@ namespace TizenYouTube.Screens
         public void OnFocusEntered() { }
         public void OnFocusExited() => StopPlayback();
 
-        public bool HandleKey(FocusDirection dir)
+        public bool HandleKey(TvFocusDirection dir)
         {
-            if (dir == FocusDirection.Enter)
+            if (dir == TvFocusDirection.Enter)
             {
                 if (_isPaused) { CoreBridge.tvcore_player_resume(); _isPaused = false; }
                 else { CoreBridge.tvcore_player_pause(); _isPaused = true; }
                 return true;
             }
-            if (dir == FocusDirection.Left || dir == FocusDirection.Back)
+            if (dir == TvFocusDirection.Left || dir == TvFocusDirection.Back)
             {
                 StopPlayback();
                 return false;

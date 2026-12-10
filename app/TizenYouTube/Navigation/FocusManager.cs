@@ -2,13 +2,13 @@ using System;
 
 namespace TizenYouTube.Navigation
 {
-    public enum FocusDirection { Up, Down, Left, Right, Enter, Back }
+    public enum TvFocusDirection { Up, Down, Left, Right, Enter, Back }
 
     public interface IFocusZone
     {
         void OnFocusEntered();
         void OnFocusExited();
-        bool HandleKey(FocusDirection dir);
+        bool HandleKey(TvFocusDirection dir);
     }
 
     public sealed class TvFocusManager
@@ -36,29 +36,29 @@ namespace TizenYouTube.Navigation
 
         public void DispatchKey(string keyName)
         {
-            FocusDirection? dir = keyName switch
+            TvFocusDirection? dir = keyName switch
             {
-                "Up" => FocusDirection.Up,
-                "Down" => FocusDirection.Down,
-                "Left" => FocusDirection.Left,
-                "Right" => FocusDirection.Right,
-                "Return" or "Select" or "Enter" => FocusDirection.Enter,
-                "XF86Back" or "Escape" or "BackSpace" => FocusDirection.Back,
+                "Up" => TvFocusDirection.Up,
+                "Down" => TvFocusDirection.Down,
+                "Left" => TvFocusDirection.Left,
+                "Right" => TvFocusDirection.Right,
+                "Return" or "Select" or "Enter" => TvFocusDirection.Enter,
+                "XF86Back" or "Escape" or "BackSpace" => TvFocusDirection.Back,
                 _ => null
             };
 
             if (dir == null || _activeZone == null) return;
             if (_activeZone.HandleKey(dir.Value)) return;
 
-            if (_activeZone == _contentZone && (dir == FocusDirection.Left || dir == FocusDirection.Back))
+            if (_activeZone == _contentZone && (dir == TvFocusDirection.Left || dir == TvFocusDirection.Back))
             {
                 if (_railZone != null) SetActiveZone(_railZone);
             }
-            else if (_activeZone == _railZone && dir == FocusDirection.Right)
+            else if (_activeZone == _railZone && dir == TvFocusDirection.Right)
             {
                 if (_contentZone != null) SetActiveZone(_contentZone);
             }
-            else if (_activeZone == _railZone && dir == FocusDirection.Back)
+            else if (_activeZone == _railZone && dir == TvFocusDirection.Back)
             {
                 OnExitRequested?.Invoke();
             }

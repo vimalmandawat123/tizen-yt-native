@@ -240,22 +240,22 @@ namespace TizenYouTube.Screens
         public void OnFocusEntered() => ShowOsd();
         public void OnFocusExited() { }
 
-        public bool HandleKey(FocusDirection dir)
+        public bool HandleKey(TvFocusDirection dir)
         {
             if (_sideDrawer.IsOpen) return _sideDrawer.HandleKey(dir);
 
             ShowOsd();
             switch (dir)
             {
-                case FocusDirection.Enter:
+                case TvFocusDirection.Enter:
                     if (_isPaused) { CoreBridge.tvcore_player_resume(); _isPaused = false; }
                     else { CoreBridge.tvcore_player_pause(); _isPaused = true; }
                     return true;
-                case FocusDirection.Up:
+                case TvFocusDirection.Up:
                     if (_videoStreams.Count > 0)
                         _sideDrawer.Open("Quality", _videoStreams.Select(v => v.Label).ToList(), _selectedVideoIdx);
                     return true;
-                case FocusDirection.Back:
+                case TvFocusDirection.Back:
                     ClosePlayer();
                     return true;
                 default:
