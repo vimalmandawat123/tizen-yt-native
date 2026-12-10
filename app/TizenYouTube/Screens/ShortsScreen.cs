@@ -24,17 +24,17 @@ namespace TizenYouTube.Screens
         public ShortsScreen(CoreService core)
         {
             _core = core;
-            Position = new Position(0, 0);
-            Size = new Size(YouTubeTVTheme.ScreenWidth, YouTubeTVTheme.ScreenHeight);
+            Position = new Position(0, 0, 0);
+            Size = new Size(YouTubeTVTheme.ScreenWidth, YouTubeTVTheme.ScreenHeight, 0);
             BackgroundColor = Color.Transparent;
 
-            var leftPillar = new View { Position = new Position(0, 0), Size = new Size(656, 1080), BackgroundColor = YouTubeTVTheme.Background };
-            var rightPillar = new View { Position = new Position(1264, 0), Size = new Size(656, 1080), BackgroundColor = YouTubeTVTheme.Background };
+            var leftPillar = new View { Position = new Position(0, 0, 0), Size = new Size(656, 1080, 0), BackgroundColor = YouTubeTVTheme.Background };
+            var rightPillar = new View { Position = new Position(1264, 0, 0), Size = new Size(656, 1080, 0), BackgroundColor = YouTubeTVTheme.Background };
 
             _titleLabel = new TextLabel("Loading Shorts...")
             {
-                Position = new Position(1304, 680),
-                Size = new Size(560, 120),
+                Position = new Position(1304, 680, 0),
+                Size = new Size(560, 120, 0),
                 PointSize = 28.0f,
                 MultiLine = true,
                 TextColor = YouTubeTVTheme.TextPrimary
@@ -42,16 +42,16 @@ namespace TizenYouTube.Screens
 
             _channelLabel = new TextLabel
             {
-                Position = new Position(1304, 820),
-                Size = new Size(560, 44),
+                Position = new Position(1304, 820, 0),
+                Size = new Size(560, 44, 0),
                 PointSize = 22.0f,
                 TextColor = YouTubeTVTheme.TextSecondary
             };
 
             _counterLabel = new TextLabel("Use ▲ / ▼ for next Short")
             {
-                Position = new Position(1304, 920),
-                Size = new Size(560, 36),
+                Position = new Position(1304, 920, 0),
+                Size = new Size(560, 36, 0),
                 PointSize = 18.0f,
                 TextColor = YouTubeTVTheme.TextSecondary
             };

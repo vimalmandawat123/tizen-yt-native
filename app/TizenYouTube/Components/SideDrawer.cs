@@ -23,22 +23,22 @@ namespace TizenYouTube.Components
 
         public SideDrawer()
         {
-            Position = new Position(YouTubeTVTheme.ScreenWidth, 0);
-            Size = new Size(DrawerWidth, YouTubeTVTheme.ScreenHeight);
+            Position = new Position(YouTubeTVTheme.ScreenWidth, 0, 0);
+            Size = new Size(DrawerWidth, YouTubeTVTheme.ScreenHeight, 0);
             BackgroundColor = new Color(0.08f, 0.08f, 0.08f, 0.96f);
 
             _titleLabel = new TextLabel("Settings")
             {
-                Position = new Position(40, 64),
-                Size = new Size(DrawerWidth - 80, 56),
+                Position = new Position(40, 64, 0),
+                Size = new Size(DrawerWidth - 80, 56, 0),
                 PointSize = 32.0f,
                 TextColor = YouTubeTVTheme.TextPrimary
             };
 
             _listContainer = new View
             {
-                Position = new Position(32, 152),
-                Size = new Size(DrawerWidth - 64, 860)
+                Position = new Position(32, 152, 0),
+                Size = new Size(DrawerWidth - 64, 860, 0)
             };
 
             Add(_titleLabel);
@@ -58,8 +58,8 @@ namespace TizenYouTube.Components
                 _options.Add(options[i]);
                 var row = new TextLabel(options[i])
                 {
-                    Position = new Position(0, i * 76),
-                    Size = new Size(DrawerWidth - 64, 64),
+                    Position = new Position(0, i * 76, 0),
+                    Size = new Size(DrawerWidth - 64, 64, 0),
                     PointSize = 24.0f,
                     VerticalAlignment = VerticalAlignment.Center,
                     Padding = new Extents(24, 24, 0, 0),
