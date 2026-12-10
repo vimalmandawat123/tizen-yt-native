@@ -43,58 +43,58 @@ namespace TizenYouTube.Screens
         public PlayerScreen(CoreService core)
         {
             _core = core;
-            Position = new Position(0, 0);
-            Size = new Size(YouTubeTVTheme.ScreenWidth, YouTubeTVTheme.ScreenHeight);
+            Position = new Position(0, 0, 0);
+            Size = new Size(YouTubeTVTheme.ScreenWidth, YouTubeTVTheme.ScreenHeight, 0);
             BackgroundColor = Color.Transparent;
 
             _osdLayer = new View
             {
-                Size = new Size(YouTubeTVTheme.ScreenWidth, YouTubeTVTheme.ScreenHeight),
+                Size = new Size(YouTubeTVTheme.ScreenWidth, YouTubeTVTheme.ScreenHeight, 0),
                 BackgroundColor = new Color(0.0f, 0.0f, 0.0f, 0.35f)
             };
 
             _titleLabel = new TextLabel
             {
-                Position = new Position(100, 64),
-                Size = new Size(1600, 56),
+                Position = new Position(100, 64, 0),
+                Size = new Size(1600, 56, 0),
                 PointSize = 36.0f,
                 TextColor = YouTubeTVTheme.TextPrimary
             };
 
             _channelLabel = new TextLabel
             {
-                Position = new Position(100, 124),
-                Size = new Size(1200, 38),
+                Position = new Position(100, 124, 0),
+                Size = new Size(1200, 38, 0),
                 PointSize = 24.0f,
                 TextColor = YouTubeTVTheme.TextSecondary
             };
 
             _timeLabel = new TextLabel("0:00 / 0:00")
             {
-                Position = new Position(100, 916),
-                Size = new Size(400, 36),
+                Position = new Position(100, 916, 0),
+                Size = new Size(400, 36, 0),
                 PointSize = 22.0f,
                 TextColor = YouTubeTVTheme.TextPrimary
             };
 
             _seekTrack = new View
             {
-                Position = new Position(100, 964),
-                Size = new Size(BarWidth, 10),
+                Position = new Position(100, 964, 0),
+                Size = new Size(BarWidth, 10, 0),
                 BackgroundColor = new Color(1.0f, 1.0f, 1.0f, 0.28f)
             };
 
             _seekFill = new View
             {
-                Position = new Position(0, 0),
-                Size = new Size(0, 10),
+                Position = new Position(0, 0, 0),
+                Size = new Size(0, 10, 0),
                 BackgroundColor = YouTubeTVTheme.YouTubeRed
             };
 
             _sbSegmentLayer = new View
             {
-                Position = new Position(0, 0),
-                Size = new Size(BarWidth, 10)
+                Position = new Position(0, 0, 0),
+                Size = new Size(BarWidth, 10, 0)
             };
 
             _seekTrack.Add(_seekFill);
@@ -102,8 +102,8 @@ namespace TizenYouTube.Screens
 
             _toastLabel = new TextLabel
             {
-                Position = new Position(1360, 820),
-                Size = new Size(460, 56),
+                Position = new Position(1360, 820, 0),
+                Size = new Size(460, 56, 0),
                 BackgroundColor = new Color(0.0f, 0.65f, 0.32f, 0.92f),
                 TextColor = Color.White,
                 PointSize = 22.0f,
@@ -226,8 +226,8 @@ namespace TizenYouTube.Screens
                 float width = BarWidth * Math.Clamp((float)(seg.EndMs - seg.StartMs) / _durationMs, 0.005f, 1f);
                 _sbSegmentLayer.Add(new View
                 {
-                    Position = new Position(startX, 0),
-                    Size = new Size(width, 10),
+                    Position = new Position(startX, 0, 0),
+                    Size = new Size(width, 10, 0),
                     BackgroundColor = new Color(0.0f, 0.83f, 0.0f, 0.9f)
                 });
             }

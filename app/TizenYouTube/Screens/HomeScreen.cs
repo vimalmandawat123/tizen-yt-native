@@ -25,13 +25,13 @@ namespace TizenYouTube.Screens
         public HomeScreen(CoreService core)
         {
             _core = core;
-            Position = new Position(YouTubeTVTheme.ContentStartX, 0);
-            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ScreenHeight);
+            Position = new Position(YouTubeTVTheme.ContentStartX, 0, 0);
+            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ScreenHeight, 0);
 
             _statusLabel = new TextLabel("Loading YouTube Home...")
             {
-                Position = new Position(0, 480),
-                Size = new Size(1600, 64),
+                Position = new Position(0, 480, 0),
+                Size = new Size(1600, 64, 0),
                 PointSize = 28.0f,
                 HorizontalAlignment = HorizontalAlignment.Center,
                 TextColor = YouTubeTVTheme.TextSecondary
@@ -39,8 +39,8 @@ namespace TizenYouTube.Screens
 
             _shelfContainer = new View
             {
-                Position = new Position(0, 72),
-                Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, 4000)
+                Position = new Position(0, 72, 0),
+                Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, 4000, 0)
             };
 
             Add(_shelfContainer);
@@ -67,7 +67,7 @@ namespace TizenYouTube.Screens
             {
                 var shelfView = new HorizontalShelf(feed.Shelves[i])
                 {
-                    Position = new Position(0, i * YouTubeTVTheme.ShelfHeight)
+                    Position = new Position(0, i * YouTubeTVTheme.ShelfHeight, 0)
                 };
                 _shelves.Add(shelfView);
                 _shelfContainer.Add(shelfView);

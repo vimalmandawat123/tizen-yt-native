@@ -25,20 +25,20 @@ namespace TizenYouTube.Components
         public HorizontalShelf(ShelfItem shelf)
         {
             _items = shelf.Items;
-            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ShelfHeight);
+            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ShelfHeight, 0);
 
             _headerLabel = new TextLabel(shelf.Title)
             {
-                Position = new Position(0, 0),
-                Size = new Size(1200, 44),
+                Position = new Position(0, 0, 0),
+                Size = new Size(1200, 44, 0),
                 PointSize = 28.0f,
                 TextColor = YouTubeTVTheme.TextPrimary
             };
 
             _track = new View
             {
-                Position = new Position(0, 56),
-                Size = new Size(4000, YouTubeTVTheme.CardTotalHeight)
+                Position = new Position(0, 56, 0),
+                Size = new Size(4000, YouTubeTVTheme.CardTotalHeight, 0)
             };
 
             Add(_headerLabel);
@@ -98,7 +98,7 @@ namespace TizenYouTube.Components
                 if (dataIdx < _items.Count)
                 {
                     _pool[i].Show();
-                    _pool[i].Position = new Position(dataIdx * step, 0);
+                    _pool[i].Position = new Position(dataIdx * step, 0, 0);
                     _pool[i].Bind(_items[dataIdx]);
                     _pool[i].SetFocused(_shelfFocused && dataIdx == _focusedIndex);
                 }

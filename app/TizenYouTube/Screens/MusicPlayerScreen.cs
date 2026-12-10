@@ -29,21 +29,21 @@ namespace TizenYouTube.Screens
         public MusicPlayerScreen(CoreService core)
         {
             _core = core;
-            Position = new Position(YouTubeTVTheme.ContentStartX, 0);
-            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ScreenHeight);
+            Position = new Position(YouTubeTVTheme.ContentStartX, 0, 0);
+            Size = new Size(YouTubeTVTheme.ScreenWidth - YouTubeTVTheme.ContentStartX, YouTubeTVTheme.ScreenHeight, 0);
             BackgroundColor = new Color(0.04f, 0.04f, 0.06f, 1.0f);
 
             _coverArt = new ImageView
             {
-                Position = new Position(80, 180),
-                Size = new Size(480, 480),
+                Position = new Position(80, 180, 0),
+                Size = new Size(480, 480, 0),
                 BackgroundColor = YouTubeTVTheme.Surface
             };
 
             _songTitle = new TextLabel("Select a track")
             {
-                Position = new Position(80, 696),
-                Size = new Size(480, 56),
+                Position = new Position(80, 696, 0),
+                Size = new Size(480, 56, 0),
                 PointSize = 32.0f,
                 Ellipsis = true,
                 TextColor = YouTubeTVTheme.TextPrimary
@@ -51,8 +51,8 @@ namespace TizenYouTube.Screens
 
             _artistLabel = new TextLabel("")
             {
-                Position = new Position(80, 756),
-                Size = new Size(480, 38),
+                Position = new Position(80, 756, 0),
+                Size = new Size(480, 38, 0),
                 PointSize = 22.0f,
                 Ellipsis = true,
                 TextColor = YouTubeTVTheme.TextSecondary
@@ -75,8 +75,8 @@ namespace TizenYouTube.Screens
 
         private static TextLabel MakeLyricLabel(float y, float pt, Color color) => new()
         {
-            Position = new Position(640, y),
-            Size = new Size(1040, 110),
+            Position = new Position(640, y, 0),
+            Size = new Size(1040, 110, 0),
             PointSize = pt,
             MultiLine = true,
             TextColor = color

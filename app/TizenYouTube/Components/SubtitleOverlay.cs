@@ -9,13 +9,13 @@ namespace TizenYouTube.Components
 
         public SubtitleOverlay()
         {
-            Position = new Position(240, 860);
-            Size = new Size(1440, 120);
+            Position = new Position(240, 860, 0);
+            Size = new Size(1440, 120, 0);
             BackgroundColor = Color.Transparent;
 
             _captionLabel = new TextLabel
             {
-                Size = new Size(1440, 120),
+                Size = new Size(1440, 120, 0),
                 PointSize = 32.0f,
                 MultiLine = true,
                 HorizontalAlignment = HorizontalAlignment.Center,

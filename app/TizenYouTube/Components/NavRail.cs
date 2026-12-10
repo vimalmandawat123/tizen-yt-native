@@ -30,8 +30,8 @@ namespace TizenYouTube.Components
 
         public NavRail()
         {
-            Size = new Size(YouTubeTVTheme.RailCollapsedWidth, YouTubeTVTheme.ScreenHeight);
-            Position = new Position(0, 0);
+            Size = new Size(YouTubeTVTheme.RailCollapsedWidth, YouTubeTVTheme.ScreenHeight, 0);
+            Position = new Position(0, 0, 0);
             BackgroundColor = YouTubeTVTheme.RailBackground;
 
             _rows = new View[_entries.Length];
@@ -42,15 +42,15 @@ namespace TizenYouTube.Components
             {
                 var row = new View
                 {
-                    Position = new Position(16, 180 + (i * 84)),
-                    Size = new Size(YouTubeTVTheme.RailExpandedWidth - 32, 64),
+                    Position = new Position(16, 180 + (i * 84), 0),
+                    Size = new Size(YouTubeTVTheme.RailExpandedWidth - 32, 64, 0),
                     BackgroundColor = Color.Transparent
                 };
 
                 var icon = new TextLabel(_entries[i].Icon)
                 {
-                    Position = new Position(14, 0),
-                    Size = new Size(52, 64),
+                    Position = new Position(14, 0, 0),
+                    Size = new Size(52, 64, 0),
                     PointSize = 28.0f,
                     HorizontalAlignment = HorizontalAlignment.Center,
                     VerticalAlignment = VerticalAlignment.Center,
@@ -59,8 +59,8 @@ namespace TizenYouTube.Components
 
                 var label = new TextLabel(_entries[i].Label)
                 {
-                    Position = new Position(80, 0),
-                    Size = new Size(176, 64),
+                    Position = new Position(80, 0, 0),
+                    Size = new Size(176, 64, 0),
                     PointSize = 24.0f,
                     VerticalAlignment = VerticalAlignment.Center,
                     TextColor = YouTubeTVTheme.TextSecondary,
