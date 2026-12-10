@@ -85,6 +85,7 @@ target_link_libraries(tvcore_static PUBLIC
     mbedcrypto
     nlohmann_json::nlohmann_json
     qjs
+    m
     pthread
     dl
 )
